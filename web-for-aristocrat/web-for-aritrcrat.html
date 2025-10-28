@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aristocrat Research | Where Intelligence Meets Elegance</title>
+    <style>
+        /* Base styles and CSS reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --dark-navy: #0A1931;
+            --imperial-teal: #1B6CA8;
+            --emerald-teal: #17B890;
+            --deep-teal: #0D5C63;
+            --soft-teal: #44CFCB;
+            --silver-mist: #F5F5F5;
+            --graphite: #333333;
+            --white: #FFFFFF;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--graphite);
+            background-color: var(--white);
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* Background with mathematical symbol */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><text x="50%" y="50%" font-family="Times New Roman" font-size="120" text-anchor="middle" dominant-baseline="middle" fill="rgba(27, 108, 168, 0.03)">ℤ</text></svg>');
+            background-repeat: repeat;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        /* Content wrapper to ensure readability */
+        .content-wrapper {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            border-bottom: 2px solid var(--imperial-teal);
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--deep-teal);
+        }
+        
+        p {
+            margin-bottom: 1rem;
+        }
+        
+        a {
+            color: var(--imperial-teal);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        a:hover {
+            color: var(--emerald-teal);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header styles */
+        header {
+            background-color: rgba(10, 25, 49, 0.95);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-text {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .logo-symbol {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--imperial-teal), var(--emerald-teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 1.5rem;
+        }
+        
+        nav a {
+            color: var(--white);
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: var(--soft-teal);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero section */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 25, 49, 0.9), rgba(13, 92, 99, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><text x="50%" y="50%" font-family="Times New Roman" font-size="120" text-anchor="middle" dominant-baseline="middle" fill="rgba(255, 255, 255, 0.05)">ℤ</text></svg>');
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h1 {
+            color: var(--white);
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--emerald-teal);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: var(--soft-teal);
+            color: var(--dark-navy);
+        }
+        
+        /* Section styles */
+        section {
+            padding: 4rem 0;
+            position: relative;
+        }
+        
+        .section-dark {
+            background-color: rgba(10, 25, 49, 0.95);
+            color: var(--white);
+        }
+        
+        .section-dark h2, .section-dark h3 {
+            color: var(--white);
+        }
+        
+        .section-light {
+            background-color: rgba(245, 245, 245, 0.95);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        /* Services grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .service-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card h3 {
+            color: var(--imperial-teal);
+            margin-bottom: 1rem;
+        }
+        
+        /* Team grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .team-img {
+            height: 200px;
+            background-color: var(--imperial-teal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 4rem;
+        }
+        
+        .team-info {
+            padding: 1.5rem;
+        }
+        
+        .team-info h3 {
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-title {
+            color: var(--deep-teal);
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+        
+        /* Research grid */
+        .research-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .research-card {
+            background-color: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .research-card h3 {
+            color: var(--imperial-teal);
+            margin-bottom: 1rem;
+        }
+        
+        /* Contact section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .contact-info {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            color: var(--graphite);
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 1.5rem;
+            color: var(--imperial-teal);
+        }
+        
+        .contact-details {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+            color: var(--graphite);
+        }
+        
+        .contact-icon {
+            margin-right: 1rem;
+            color: var(--emerald-teal);
+            font-size: 1.2rem;
+            min-width: 30px;
+        }
+        
+        .contact-text {
+            color: var(--graphite);
+        }
+        
+        /* Footer */
+        footer {
+            background-color: rgba(10, 25, 49, 0.95);
+            color: var(--white);
+            padding: 3rem 0 1.5rem;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-col a {
+            color: var(--silver-mist);
+        }
+        
+        .footer-col a:hover {
+            color: var(--soft-teal);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            nav {
+                width: 100%;
+                margin-top: 1rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 3rem 0;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Source+Sans+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="content-wrapper">
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <div class="logo-symbol">AR</div>
+                    <div class="logo-text">Aristocrat Research</div>
+                </div>
+                <button class="mobile-menu-btn">☰</button>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#team">Team</a></li>
+                        <li><a href="#research">Research</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container">
+                <h1>Simplify research, amplify innovation</h1>
+                <p>Aristocrat Research serves as both a scientific atelier and a technological consultancy. Our primary tagline, 'where intelligence meets elegance', encapsulates a commitment to combine rigorous inquiry with refined presentation.</p>
+                <a href="#contact" class="btn">Commission a Bespoke Research Engagement</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Aristocrat Research</h2>
+                    <p>Elevated intelligence, precision and wealth of knowledge</p>
+                </div>
+                <div class="about-content">
+                    <h3>History and Mission</h3>
+                    <p>Aristocrat Research emerged from a recognition that scientific insights were often siloed and inaccessible to decision makers. Dr. Azariah Samuel founded the firm after witnessing entrepreneurs and policy makers struggle to navigate academic journals and apply them in practice.</p>
+                    <p>From its inception, Aristocrat's mission has been to fuse rigorous scholarship with impact. We began as a small team advising universities on thesis design and quickly expanded into market analytics, deeptech implementation and policy communication.</p>
+                    
+                    <h3>Values and Philosophy</h3>
+                    <p>At Aristocrat Research, values are operationalised through protocols and metrics:</p>
+                    <ul>
+                        <li><strong>Scientific nobility:</strong> Every assertion must be backed by data, reproducible methods and peer-reviewed reasoning.</li>
+                        <li><strong>Aesthetic richness:</strong> Influences even statistical reporting with high-resolution charts and typographic hierarchies.</li>
+                        <li><strong>Strategic exclusivity:</strong> Enacted through limited circulation and private briefings.</li>
+                        <li><strong>Continuous improvement:</strong> Regular post-project retrospectives and dynamic lexicon updates.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-light" id="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Comprehensive research and consulting solutions</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <h3>Business Intelligence Consulting</h3>
+                        <p>Transforming heterogeneous data into strategic knowledge through descriptive, diagnostic, predictive, and prescriptive analytics.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Academic & Scholarly Research Support</h3>
+                        <p>End-to-end guidance for theses, dissertations and scholarly articles with structured planning and journal alignment.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Market Research Analytics Consulting</h3>
+                        <p>Deep insights into consumer behavior, competitive dynamics and market evolution through econometric modeling and machine learning.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Business Research & Competitive Intelligence</h3>
+                        <p>Panoramic view of competitive landscape integrating structural analysis, network science and bibliometrics.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Technology Implementation & Innovation</h3>
+                        <p>Guiding organizations through adoption of emerging technologies and development of new products with staged methodology.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Research Publication & Peer-Reviewed Support</h3>
+                        <p>Optimizing the pathway from completed research to published work through systematic journal selection and peer-review simulation.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Political Branding & Communication Strategies</h3>
+                        <p>Applying behavioral science to public campaigns and policy advocacy with evidence-based messaging.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Artificial Intelligence & Deep Tech Solutions</h3>
+                        <p>Developing end-to-end systems that solve complex problems while respecting ethical and regulatory constraints.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Education & Capability Building</h3>
+                        <p>Empowering individuals and organizations to develop research and analytical skills through integrated learning.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Data Governance & Privacy Advisory</h3>
+                        <p>Navigating the complex landscape of data protection, compliance and trust with comprehensive governance frameworks.</p>
+                    </div>
+                    <div class="service-card">
+                        <h3>Design & Data Visualisation Strategy</h3>
+                        <p>Translating complex data into coherent, aesthetically refined narratives using Aristocrat's visual system.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Team Section -->
+        <section id="team">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Leadership Team</h2>
+                    <p>PhD-level specialists with cross-disciplinary expertise</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-img">AS</div>
+                        <div class="team-info">
+                            <h3>Dr. Azariah Samuel</h3>
+                            <div class="team-title">Founder, Chief Executive Officer & Chief Scientist</div>
+                            <p>Conceived Aristocrat Research to bridge the gap between academic rigour and practical impact with roots in computational informatics and deep learning.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">LC</div>
+                        <div class="team-info">
+                            <h3>Dr. Leila Chen</h3>
+                            <div class="team-title">Director of Quantum Computing & Secure Systems</div>
+                            <p>Leads quantum computing and secure systems research with expertise in condensed matter physics and quantum information theory.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">MF</div>
+                        <div class="team-info">
+                            <h3>Prof. Mateo Fernández</h3>
+                            <div class="team-title">Head of Market & Policy Research</div>
+                            <p>Economist and political scientist directing market and policy research division with scholarship in discrete choice modeling and behavioral economics.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">AS</div>
+                        <div class="team-info">
+                            <h3>Dr. Aruna Subramanian</h3>
+                            <div class="team-title">Chief Data Scientist & Head of AI Ethics</div>
+                            <p>Leads data science and AI ethics initiatives with PhD in statistics and master's in philosophy of technology, prioritizing fairness and transparency.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">OA</div>
+                        <div class="team-info">
+                            <h3>Mr. Omar Ali</h3>
+                            <div class="team-title">Communications & Brand Strategy Lead</div>
+                            <p>Responsible for preserving and advancing Aristocrat's voice across all channels with expertise in linguistics and visual communication.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">CJ</div>
+                        <div class="team-info">
+                            <h3>Ms. Chloe Jacobs</h3>
+                            <div class="team-title">Director of Design & User Experience</div>
+                            <p>Leads design and user experience practice ensuring every visual artifact embodies aesthetic richness and accessibility standards.</p>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-img">RP</div>
+                        <div class="team-info">
+                            <h3>Dr. Raj Patel</h3>
+                            <div class="team-title">Director of Sustainability & Climate Risk</div>
+                            <p>Heads sustainability and climate risk initiatives with expertise in environmental engineering and climate economics.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Research Section -->
+        <section class="section-light" id="research">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Research Programmes</h2>
+                    <p>Advancing knowledge through interdisciplinary synthesis</p>
+                </div>
+                <div class="research-grid">
+                    <div class="research-card">
+                        <h3>Quantum Error Reduction & Secure Computing</h3>
+                        <p>Overcoming challenges in quantum computing through tailored error mitigation techniques and hardware-specific noise profiles.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>AI Ethics, Fairness & Governance</h3>
+                        <p>Developing frameworks for designing, deploying and overseeing algorithmic systems that respect human rights and societal values.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Biomedical Innovation & Precision Health</h3>
+                        <p>Harnessing computational tools to accelerate drug discovery and personalize medical interventions through multi-omics data integration.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Socio-Political Communications & Behavioral Insights</h3>
+                        <p>Investigating how narratives, media and behavioral cues influence public opinion and collective behavior.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Climate Risk & Sustainability Modelling</h3>
+                        <p>Addressing the growing need for actionable insights into climate change impacts and sustainable development.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Financial Risk Modelling & Blockchain Economies</h3>
+                        <p>Exploring how emerging financial technologies interact with traditional risk management through network theory and blockchain analytics.</p>
+                    </div>
+                    <div class="research-card">
+                        <h3>Neuroaesthetics & Human-Computer Interaction</h3>
+                        <p>Investigating how aesthetic experiences influence cognitive performance and emotional well-being when interacting with digital systems.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>Begin your research engagement with Aristocrat</p>
+                </div>
+                <div class="contact-container">
+                    <div class="contact-info">
+                        <h3>Headquarters and Appointments</h3>
+                        <p>Aristocrat Research maintains a dual presence in Wilmington, Delaware (United States) and Chennai, Tamil Nadu (India), reflecting our commitment to global reach and local nuance.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">✉️</div>
+                                <div class="contact-text">
+                                    <strong>Email:</strong><br>
+                                    inquiries@aristocratresearch.com
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div class="contact-text">
+                                    <strong>Phone (US):</strong><br>
+                                    +1-302-408-0663
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📞</div>
+                                <div class="contact-text">
+                                    <strong>Phone (India):</strong><br>
+                                    +91-97898-06006
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">🌐</div>
+                                <div class="contact-text">
+                                    <strong>Online Portal:</strong><br>
+                                    www.aristocratresearch.com
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <h3>Engagement Process</h3>
+                        <p>Engagement begins with a briefing. Prospective clients are invited to submit a short document describing their research question or organisational challenge. We respond within two business days to schedule a discovery call.</p>
+                        <a href="#" class="btn">Request a Consultation</a>
+                    </div>
+                    
+                    <div class="contact-info">
+                        <h3>Global Access and Confidentiality</h3>
+                        <p>Given our clients span continents, we operate across multiple time zones. Our scheduling system automatically adjusts meeting times to the user's locale.</p>
+                        
+                        <p>All information shared with Aristocrat Research is treated as confidential. Data are encrypted at rest and in transit, and access is restricted to project teams. We comply with international data protection regulations.</p>
+                        
+                        <h3>Social Impact</h3>
+                        <p>We recognise that knowledge should serve society. As part of our social impact initiatives, we offer pro bono consultations to non-profit organisations and community groups, focusing on projects that align with public health, education and environmental sustainability.</p>
+                        
+                        <h3>Membership</h3>
+                        <p>Membership in the Aristocrat network is by invitation following successful collaboration or completion of an education programme. Members receive access to exclusive briefings, early research releases and networking opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-col">
+                        <h3>Aristocrat Research</h3>
+                        <p>Where intelligence meets elegance. Simplifying research, amplifying innovation.</p>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Quick Links</h3>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#services">Services</a></li>
+                            <li><a href="#team">Our Team</a></li>
+                            <li><a href="#research">Research</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h3>Connect With Us</h3>
+                        <ul>
+                            <li><a href="#">LinkedIn</a></li>
+                            <li><a href="#">Twitter</a></li>
+                            <li><a href="mailto:inquiries@aristocratresearch.com">Email</a></li>
+                            <li><a href="#">Portal</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="copyright">
+                    &copy; 2023 Aristocrat Research. All rights reserved.
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Simple mobile menu toggle
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav').classList.toggle('active');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
